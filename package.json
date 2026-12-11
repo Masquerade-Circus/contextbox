@@ -1,0 +1,53 @@
+{
+  "name": "contextbox",
+  "version": "1.0.0",
+  "description": "Typed context values and temporary overrides for applications and request scopes.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Masquerade-Circus/contextbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Masquerade-Circus/contextbox/issues"
+  },
+  "homepage": "https://github.com/Masquerade-Circus/contextbox#readme",
+  "author": {
+    "name": "Masquerade Circus",
+    "url": "https://masquerade-circus.net"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["context", "async-local-storage", "request-scope", "server-side-rendering", "typed-context"],
+  "type": "commonjs",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "unpkg": "./dist/index.min.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.mjs"
+    },
+    "./source": "./src/index.ts"
+  },
+  "files": ["src/", "dist/"],
+  "scripts": {
+    "test": "bun test",
+    "build": "bun run scripts/build.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "npm@11.16.0",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "rollup": "4.70.2",
+    "typescript": "6.0.3"
+  }
+}
