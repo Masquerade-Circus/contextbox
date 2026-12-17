@@ -1,6 +1,6 @@
 {
   "name": "contextbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Typed context values and temporary overrides for applications and request scopes.",
   "repository": {
     "type": "git",
@@ -15,7 +15,13 @@
     "url": "https://masquerade-circus.net"
   },
   "license": "Apache-2.0",
-  "keywords": ["context", "async-local-storage", "request-scope", "server-side-rendering", "typed-context"],
+  "keywords": [
+    "context",
+    "async-local-storage",
+    "request-scope",
+    "server-side-rendering",
+    "typed-context"
+  ],
   "type": "commonjs",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -36,10 +42,23 @@
     },
     "./source": "./src/index.ts"
   },
-  "files": ["src/", "dist/"],
+  "files": [
+    "src/",
+    "dist/"
+  ],
   "scripts": {
     "test": "bun test",
-    "build": "bun run scripts/build.ts"
+    "build": "bun run scripts/build.ts",
+    "release-test": "release-it --dry-run",
+    "release": "release-it"
+  },
+  "release-it": {
+    "hooks": {
+      "before:bump": "npm run build"
+    },
+    "git": {
+      "requireCleanWorkingDir": false
+    }
   },
   "engines": {
     "node": ">=22.0.0"
@@ -47,6 +66,7 @@
   "packageManager": "npm@11.16.0",
   "devDependencies": {
     "esbuild": "0.28.2",
+    "release-it": "21.3.0",
     "rollup": "4.70.2",
     "typescript": "6.0.3"
   }

@@ -27,7 +27,9 @@ console.log(renderReport()); // Status: ready
 
 ### Node.js and bundlers
 
-Use `contextbox` for compiled JavaScript. The package declares Node.js 22 or later. In Node.js, `import` loads `dist/index.mjs` and `require` loads `dist/index.js`.
+The package manifest declares Node.js `>=22.0.0`. The support policy covers only branches in Active LTS or Maintenance LTS, starting with the oldest branch still in LTS that meets the declared minimum. Check the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases#release-schedule) when choosing a version.
+
+Use `contextbox` for compiled JavaScript. In Node.js, `import` loads `dist/index.mjs` and `require` loads `dist/index.js`.
 
 ```js
 const { createContextScope, hasContext } = require("contextbox");
